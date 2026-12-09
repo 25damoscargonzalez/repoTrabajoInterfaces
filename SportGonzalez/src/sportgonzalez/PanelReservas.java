@@ -20,11 +20,11 @@ public class PanelReservas extends JPanel {
 		//2.1 Catalogo de actividades
 		setLayout(null);
 		
-		JLabel lblCatalogo = new JLabel("Catálogo de actividades");
+		JLabel lblCatalogo = new JLabel("Catalogo de actividades");
 		lblCatalogo.setBounds(30, 10, 300, 20);
 		add(lblCatalogo);
 
-		String[] colActividades = { "Actividad", "Aforo máximo", "Reservadas", "Libres" };
+		String[] colActividades = { "Actividad", "Aforo maximo", "Reservadas", "Libres" };
 		DefaultTableModel dtmActividades = new DefaultTableModel(colActividades, 0) {
 			@Override
 			public boolean isCellEditable(int fila, int columna) {
@@ -64,11 +64,11 @@ public class PanelReservas extends JPanel {
 		cmbActividad.setBounds(385, 230, 150, 25);
 		add(cmbActividad);
 
-		JLabel lblDia = new JLabel("Día:");
+		JLabel lblDia = new JLabel("Dï¿½a:");
 		lblDia.setBounds(555, 230, 30, 25);
 		add(lblDia);
 		JComboBox<String> cmbDia = new JComboBox<>(
-				new String[] { "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo" });
+				new String[] { "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo" });
 		cmbDia.setBounds(590, 230, 110, 25);
 		add(cmbDia);
 
@@ -88,7 +88,7 @@ public class PanelReservas extends JPanel {
 		lblReservas.setBounds(30, 280, 300, 20);
 		add(lblReservas);
 
-		String[] colReservas = { "Socio", "Actividad", "Día", "Plazas" };
+		String[] colReservas = { "Socio", "Actividad", "Dï¿½a", "Plazas" };
 		DefaultTableModel dtmReservas = new DefaultTableModel(colReservas, 0) {
 			@Override
 			public boolean isCellEditable(int fila, int columna) {

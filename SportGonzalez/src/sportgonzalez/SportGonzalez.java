@@ -23,11 +23,11 @@ public class SportGonzalez extends JFrame {
 			//V3 - Graficas
 			PanelGraficas panelGraficas = new PanelGraficas();
 			
-			//V4 - Ocupación
+			//V4 - Ocupaciï¿½n
 			PanelOcupacion panelOcupacion = new PanelOcupacion();
 		
 		//Frame
-		setTitle("SportMontessori - Óscar González");
+		setTitle("SportMontessori - Oscar Gonzalez");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLayout(new GridLayout(0,1));
 		setSize(1000, 700);
@@ -58,8 +58,8 @@ public class SportGonzalez extends JFrame {
 		JTabbedPane pestanas = new JTabbedPane();
 		pestanas.addTab("Socios", panelSocios);
 		pestanas.addTab("Actividades y reservas", panelReservas);
-		pestanas.addTab("Gráficas", panelGraficas);
-		pestanas.addTab("Ocupación", panelOcupacion);
+		pestanas.addTab("Graficas", panelGraficas);
+		pestanas.addTab("Ocupacion", panelOcupacion);
 		add(pestanas);
 	
 		
