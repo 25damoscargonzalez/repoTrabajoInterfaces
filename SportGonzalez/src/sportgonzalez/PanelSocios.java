@@ -20,10 +20,11 @@ public class PanelSocios extends JPanel {
 	
 	private JTextField txtNombre, txtApellidos, txtTelefono, txtEdad;
 	private JComboBox<String> cmbCuota;
-	private DefaultTableModel dtmSocios;
 	private JTable tablaSocios;
+	private DefaultTableModel dtmSocios;
 
-	public PanelSocios() {
+	public PanelSocios(DefaultTableModel dtmSocios) {
+		this.dtmSocios = dtmSocios;
 		
 		//VENTANA 1 --> GestionSocios
 		
@@ -79,15 +80,6 @@ public class PanelSocios extends JPanel {
 		add(btnEliminar);	
 		
 		//1.3 Visualizacion
-		String[] columnas = { "Nombre", "Apellidos", "Telefono", "Edad", "Tipo de cuota" };
-
-		dtmSocios = new DefaultTableModel(columnas, 0) {
-			@Override
-			public boolean isCellEditable(int fila, int columna) {
-				return false; //las celdas no se pueden editar directamente
-			}
-		};
-
 		tablaSocios = new JTable(dtmSocios);
 		tablaSocios.setRowHeight(25);
 		tablaSocios.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); //seleccionar una fila a la vez
@@ -120,7 +112,7 @@ public class PanelSocios extends JPanel {
 				int fila = tablaSocios.getSelectedRow();
 				
 				if (fila == -1) {
-					Util.error("Selecciona el socio que quieres modificar.");
+					Util.error("Selecciona el socio que quieres modificar");
 					return;
 				}
 				if (!socioEstaRellenado()) {
@@ -187,11 +179,11 @@ public class PanelSocios extends JPanel {
 		try {
 			edad = Integer.parseInt(txtEdad.getText().trim());
 		} catch (NumberFormatException ex) {
-			Util.error("La edad debe ser un numero.");
+			Util.error("La edad debe ser un numero");
 			return false;
 		}
 		if (edad < 1 || edad > 120) {
-			Util.error("La edad no es valida.");
+			Util.error("La edad no es valida");
 			return false;
 		}
 		return true;
@@ -209,7 +201,7 @@ public class PanelSocios extends JPanel {
 				String completoTabla = dtmSocios.getValueAt(i, 0) + " " + dtmSocios.getValueAt(i, 1);
 				
 				if (telefonoTabla.equals(telefono) || completoTabla.equalsIgnoreCase(completo)) {
-					Util.error("Ya existe un socio con ese telefono o con ese nombre.");
+					Util.error("Ya existe un socio con ese telefono o con ese nombre");
 					return true;
 				}
 			}

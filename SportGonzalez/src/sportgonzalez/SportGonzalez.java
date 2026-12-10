@@ -8,17 +8,26 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
+import javax.swing.table.DefaultTableModel;
 
 public class SportGonzalez extends JFrame {
 		
 	public SportGonzalez() {
-		//Declarados antes
+		//Declarados antes		
+		String[] columnas = { "Nombre", "Apellidos", "Telefono", "Edad", "Tipo de cuota" };
+
+		DefaultTableModel dtmSocios = new DefaultTableModel(columnas, 0) {
+			@Override
+			public boolean isCellEditable(int fila, int columna) {
+				return false; //las celdas no se pueden editar directamente
+			}
+		};		
 		
 			//V1 - GestionSocios
-			PanelSocios panelSocios = new PanelSocios();
+			PanelSocios panelSocios = new PanelSocios(dtmSocios);
 			
 			//V2 - ActividadesReservas
-			PanelReservas panelReservas = new PanelReservas();
+			PanelReservas panelReservas = new PanelReservas(dtmSocios);
 			
 			//V3 - Graficas
 			PanelGraficas panelGraficas = new PanelGraficas();
@@ -51,7 +60,7 @@ public class SportGonzalez extends JFrame {
 		menu.add(itemGraficas);
 		menu.add(itemOcupacion);
 		menu.add(itemSalir);
-		
+				
 		setJMenuBar(menuBar);
 		
 		//TabbedPane
@@ -62,7 +71,12 @@ public class SportGonzalez extends JFrame {
 		pestanas.addTab("Ocupacion", panelOcupacion);
 		add(pestanas);
 	
-		
+		// Eventos del menu
+		itemGestionSocios.addActionListener(e -> pestanas.setSelectedIndex(0));
+		itemActividadesReservas.addActionListener(e -> pestanas.setSelectedIndex(1));
+		itemGraficas.addActionListener(e -> pestanas.setSelectedIndex(2));
+		itemOcupacion.addActionListener(e -> pestanas.setSelectedIndex(3));
+		itemSalir.addActionListener(e -> System.exit(0));
 		
 	}
 
