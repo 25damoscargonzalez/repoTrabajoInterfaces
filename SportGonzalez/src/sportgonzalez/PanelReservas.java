@@ -20,11 +20,14 @@ import javax.swing.table.DefaultTableModel;
 public class PanelReservas extends JPanel {
 	
 	private DefaultTableModel dtmSocios;
+	private DefaultTableModel dtmReservas;
 	private DefaultTableModel dtmActividades;
 	
-	public PanelReservas(DefaultTableModel dtmSocios) {
+	
+	public PanelReservas(DefaultTableModel dtmSocios, DefaultTableModel dtmReservas) {
 		
 		this.dtmSocios = dtmSocios;
+		this.dtmReservas = dtmReservas;
 		
 		//VENTANA 2 --> Actividades y Reservas
 
@@ -98,14 +101,6 @@ public class PanelReservas extends JPanel {
 		JLabel lblReservas = new JLabel("Reservas realizadas");
 		lblReservas.setBounds(30, 280, 300, 20);
 		add(lblReservas);
-
-		String[] colReservas = { "Socio", "Actividad", "Dia", "Plazas" };
-		DefaultTableModel dtmReservas = new DefaultTableModel(colReservas, 0) {
-			@Override
-			public boolean isCellEditable(int fila, int columna) {
-				return false;
-			}
-		};
 		
 		JTable tablaReservas = new JTable(dtmReservas);
 		tablaReservas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);

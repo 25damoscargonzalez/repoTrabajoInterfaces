@@ -14,23 +14,33 @@ public class SportGonzalez extends JFrame {
 		
 	public SportGonzalez() {
 		//Declarados antes		
+		//DTM SOCIOS
 		String[] columnas = { "Nombre", "Apellidos", "Telefono", "Edad", "Tipo de cuota" };
 
 		DefaultTableModel dtmSocios = new DefaultTableModel(columnas, 0) {
 			@Override
 			public boolean isCellEditable(int fila, int columna) {
-				return false; //las celdas no se pueden editar directamente
+				return false;
 			}
 		};		
+		
+		//DTM RESERVAS
+		String[] colReservas = { "Socio", "Actividad", "Dia", "Plazas" };
+		DefaultTableModel dtmReservas = new DefaultTableModel(colReservas, 0) {
+			@Override
+			public boolean isCellEditable(int fila, int columna) {
+				return false;
+			}
+		};
 		
 			//V1 - GestionSocios
 			PanelSocios panelSocios = new PanelSocios(dtmSocios);
 			
 			//V2 - ActividadesReservas
-			PanelReservas panelReservas = new PanelReservas(dtmSocios);
+			PanelReservas panelReservas = new PanelReservas(dtmSocios, dtmReservas);
 			
 			//V3 - Graficas
-			PanelGraficas panelGraficas = new PanelGraficas();
+			PanelGraficas panelGraficas = new PanelGraficas(dtmReservas);
 			
 			//V4 - Ocupaci�n
 			PanelOcupacion panelOcupacion = new PanelOcupacion();

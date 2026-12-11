@@ -136,7 +136,7 @@ public class PanelSocios extends JPanel {
 				int fila = tablaSocios.getSelectedRow();
 				
 				if (fila == -1) {
-					Util.error("Selecciona el socio que quieres eliminar.");
+					Util.error("Selecciona el socio que quieres eliminar");
 					return;
 				}
 				
@@ -170,7 +170,7 @@ public class PanelSocios extends JPanel {
 	private boolean socioEstaRellenado() {
 		if (txtNombre.getText().trim().isEmpty() || txtApellidos.getText().trim().isEmpty()
 				|| txtTelefono.getText().trim().isEmpty() || txtEdad.getText().trim().isEmpty()) {
-			Util.error("Faltan datos por rellenar.");
+			Util.error("Faltan datos por rellenar");
 			return false;
 		}
 		
